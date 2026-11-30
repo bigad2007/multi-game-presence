@@ -38,12 +38,12 @@ flowchart TD
     B -->|"예"| Z["중복 실행 차단"]
     B -->|"아니오"| C["웹팩 런타임에서 RunStore · Dispatcher 탐색"]
     C -->|"실패"| Z2["오류: 스토어를 찾지 못함"]
-    C --> D["게임 목록 로드<br/>cdn.discordapp.com/detectables/games.json"]
+    C --> D["게임 목록 로드<br/>detectables/games.json"]
     D --> E{"100개 이상인가?"}
     E -->|"아니오"| Z3["목록이 비정상이라 중단"]
     E -->|"예"| F["인증 정보 준비<br/>토큰 · 유저 ID · 분석 토큰 · 핑거프린트"]
     F --> G["RunStore 함수 패치<br/>가짜 프로세스 주입"]
-    G --> H["Dispatch: RUNNING_GAMES_CHANGE<br/>LOCAL_ACTIVITY_UPDATE"]
+    G --> H["Dispatch 이벤트<br/>RUNNING_GAMES_CHANGE"]
     H --> I["science 이벤트 전송<br/>/api/v9/science"]
     I --> J["23~38분 뒤 다음 게임"]
     J --> G
